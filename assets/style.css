@@ -825,15 +825,25 @@ footer {
     margin-right: calc(-1 * var(--padding-x));
   }
 
+  /* Hero section on mobile: breathing room before the next section */
+  .snap-hero {
+    padding-bottom: 48px;
+  }
+
   /* About section on mobile */
-  .snap-about .about {
-    padding: var(--gap) 0;
+  .snap-about {
+    padding: 48px 0;
     border-top: 1px solid var(--border);
   }
   .snap-about .about-photo {
     aspect-ratio: 4 / 3;
   }
   .about-copyright { margin-top: 24px; }
+
+  /* Password gate section on mobile */
+  .snap-password {
+    padding-top: 48px;
+  }
 }
 
 /* ─── Responsive ─── */
@@ -1535,8 +1545,17 @@ nav:has(.case-section-title) .nav-name {
 /* Mobile: show first panel inline + link to prototype */
 .media-showcase-mobile-link { display: none; }
 
+/* Below 1024px the nav is no longer fixed, so the sticky offsets that cleared
+   it on desktop would leave the tab bar floating below the top of the screen */
+@media (max-width: 1023px) {
+  .media-showcase-tabs { top: 0; }
+  .media-showcase-caption { top: 42px; }
+}
+
 @media (max-width: 768px) {
   .media-showcase-tabs { display: none; }
+  /* Tab bar is hidden here, so there is nothing for the caption to stick under */
+  .media-showcase-caption { position: static; }
   .media-showcase-action { display: none !important; }
   .media-showcase-panel { display: none !important; }
   .media-showcase-panel:first-child { display: block !important; }
